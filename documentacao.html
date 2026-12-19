@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentação | edUEPB.Metrics</title>
+  <meta name="description" content="Documentação do edUEPB.Metrics: arquitetura, tecnologias, regras de negócio e gráficos.">
+  <meta name="theme-color" content="#0077c2">
+  <meta property="og:title" content="Documentação edUEPB.Metrics">
+  <meta property="og:description" content="Documentação do edUEPB.Metrics: arquitetura, tecnologias, regras de negócio e gráficos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eduepbmetrics.github.io/documentacao.html">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="topo">
+  <a class="visually-hidden-focusable" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand marca d-flex align-items-center gap-2" href="./"><img src="assets/logo.png" alt="" width="40" height="40"><span>edUEPB<strong>.Metrics</strong></span></a>
+      <a class="botao cheio menor order-lg-3 ms-auto ms-lg-3 me-2 me-lg-0" href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer"><span><span class="d-none d-sm-inline">Acessar </span>Relatórios</span> <i class="bi bi-box-arrow-up-right d-none d-sm-inline" aria-hidden="true"></i><span class="visually-hidden"> (abre em nova aba)</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="./#indicadores">Indicadores</a></li>
+          <li class="nav-item"><a class="nav-link" href="./#como-funciona">Como funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="#topo" aria-current="page">Documentação</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+    <header class="topo topo-doc">
+      <div class="container">
+        <h1>Documentação</h1>
+        <p>Sistema edUEPB.Metrics, versão 1.0, 2026</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="botao cheio" href="docs/documentacao-eduepb-metrics.pdf" download>Baixar documentação (PDF, 1,6&nbsp;MB) <i class="bi bi-download" aria-hidden="true"></i></a>
+          <a class="botao" href="docs/documentacao-eduepb-metrics.docx" download>Baixar em Word (1,7&nbsp;MB) <i class="bi bi-download" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </header>
+
+    <div class="container doc">
+      <aside>
+        <details class="indice">
+          <summary>Índice</summary>
+          <ol>
+            <li class="n1"><a href="#s1">1 Apresentação</a></li>
+            <li class="n2"><a href="#s1-1">1.1 Histórico de revisões</a></li>
+            <li class="n2"><a href="#s1-2">1.2 Grupo de trabalho</a></li>
+            <li class="n1"><a href="#s2">2 Introdução</a></li>
+            <li class="n1"><a href="#s3">3 Visão geral do sistema</a></li>
+            <li class="n2"><a href="#s3-1">3.1 Objetivo</a></li>
+            <li class="n2"><a href="#s3-2">3.2 Problema</a></li>
+            <li class="n2"><a href="#s3-3">3.3 Diferencial</a></li>
+            <li class="n1"><a href="#s4">4 Arquitetura e tecnologias</a></li>
+            <li class="n2"><a href="#s4-1">4.1 Arquitetura</a></li>
+            <li class="n2"><a href="#s4-2">4.2 Tecnologias utilizadas</a></li>
+            <li class="n1"><a href="#s5">5 Módulos e regras de negócio</a></li>
+            <li class="n2"><a href="#s5-1">5.1 Extração dos dados</a></li>
+            <li class="n3"><a href="#s5-1-1">5.1.1 Automatização da coleta dos dados brutos</a></li>
+            <li class="n3"><a href="#s5-1-2">5.1.2 Regras de negócio das automações</a></li>
+            <li class="n2"><a href="#s5-2">5.2 Tratamento dos dados</a></li>
+            <li class="n3"><a href="#s5-2-1">5.2.1 Planilhas</a></li>
+            <li class="n2"><a href="#s5-3">5.3 Visualização dos gráficos</a></li>
+            <li class="n3"><a href="#s5-3-1">5.3.1 Gráfico de Ações Afirmativas</a></li>
+            <li class="n3"><a href="#s5-3-2">5.3.2 Gráfico de Evasão por Ano</a></li>
+            <li class="n3"><a href="#s5-3-3">5.3.3 Gráfico de Matriculados por Período</a></li>
+            <li class="n3"><a href="#s5-3-4">5.3.4 Gráfico de Trancamento do Curso</a></li>
+            <li class="n3"><a href="#s5-3-5">5.3.5 Gráfico de Trancamento por Disciplina</a></li>
+            <li class="n3"><a href="#s5-3-6">5.3.6 Gráfico de Evasão por Ano – MNC</a></li>
+            <li class="n3"><a href="#s5-3-7">5.3.7 Gráfico de Matriculados por Período – MNC</a></li>
+            <li class="n3"><a href="#s5-3-8">5.3.8 Gráfico de Trancamento por Disciplina por Ano – MNC</a></li>
+            <li class="n3"><a href="#s5-3-9">5.3.9 Gráfico de Defesas por Período</a></li>
+            <li class="n3"><a href="#s5-3-10">5.3.10 Gráfico de Trabalhos por Período</a></li>
+            <li class="n3"><a href="#s5-3-11">5.3.11 Gráfico de TCC I por Docente</a></li>
+            <li class="n3"><a href="#s5-3-12">5.3.12 Gráfico de TCC II por Docente</a></li>
+          </ol>
+        </details>
+      </aside>
+      <article class="doc-texto">
+          <h2 id="s1"><span class="num">1</span> Apresentação</h2>
+          <h3 id="s1-1"><span class="num">1.1</span> Histórico de revisões</h3>
+          <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Versão</th><th scope="col">Data</th><th scope="col">Atualizado por</th><th scope="col">Aprovado por</th></tr></thead><tbody><tr><td>1.0</td><td>2026</td><td>–</td><td>–</td></tr></tbody></table></div>
+          <h3 id="s1-2"><span class="num">1.2</span> Grupo de trabalho</h3>
+          <div class="table-responsive"><table class="table"><thead><tr><th scope="col">Nome</th><th scope="col">Função</th></tr></thead><tbody><tr><td>Ana Isabella Muniz Leite</td><td>Gerente do projeto</td></tr><tr><td>Flávia Queiroz</td><td>Desenvolvedora</td></tr><tr><td>João Victor de Araujo</td><td>Desenvolvedor</td></tr></tbody></table></div>
+          <h2 id="s2"><span class="num">2</span> Introdução</h2>
+          <p>Esta documentação apresenta o projeto <strong>edUEPB.Metrics</strong>: seus principais módulos, funcionalidades e regras de negócio. O objetivo é facilitar o entendimento do funcionamento do projeto e das tecnologias utilizadas.</p>
+          <p>O conteúdo está organizado nos seguintes módulos:</p>
+          <ul>
+            <li><strong>Módulo 3 – Visão geral do sistema:</strong> apresenta o sistema, seu objetivo e os principais problemas que busca solucionar.</li>
+            <li><strong>Módulo 4 – Arquitetura e tecnologias:</strong> descreve a arquitetura do projeto, as tecnologias utilizadas e as soluções desenvolvidas.</li>
+            <li><strong>Módulo 5 – Módulos e regras de negócio:</strong> detalha os módulos que compõem o sistema e as principais regras de negócio aplicadas em seu desenvolvimento.</li>
+          </ul>
+          <h2 id="s3"><span class="num">3</span> Visão geral do sistema</h2>
+          <h3 id="s3-1"><span class="num">3.1</span> Objetivo</h3>
+          <p>O principal objetivo do edUEPB.Metrics é especificar e implementar um pipeline de dados ETL (extração, transformação e carga) para o curso de Ciência da Computação. A solução extrai, transforma, organiza e disponibiliza informações acadêmicas de forma estruturada e eficiente.</p>
+          <p>O projeto busca melhorar a qualidade, a organização e a confiabilidade dos dados. Com isso, gera informações que contribuem para análises mais precisas e para o acompanhamento dos indicadores acadêmicos pela coordenação do curso e pela comunidade acadêmica.</p>
+          <h3 id="s3-2"><span class="num">3.2</span> Problema</h3>
+          <p>O curso de Ciência da Computação precisa de uma solução que centralize, organize e acompanhe seus dados acadêmicos, transformando dados brutos em informações úteis para análise. Sem uma estrutura automatizada, fica mais difícil acompanhar os indicadores e identificar situações que exigem atenção.</p>
+          <p>Nesse contexto, o edUEPB.Metrics disponibiliza as informações de forma mais organizada e acessível. Ele permite acompanhar diferentes indicadores do curso e oferece subsídios para analisar a situação acadêmica e apoiar a tomada de decisões pela coordenação.</p>
+          <h3 id="s3-3"><span class="num">3.3</span> Diferencial</h3>
+          <p>O diferencial do projeto é a automatização de todo o processo. O usuário precisa apenas inserir as credenciais de acesso e informar o ano da extração. A partir daí, o projeto:</p>
+          <ul>
+            <li>extrai, trata e organiza os dados automaticamente;</li>
+            <li>envia os dados tratados para uma planilha no Google Sheets;</li>
+            <li>alimenta, com essa planilha, os gráficos do Looker Studio, que são atualizados automaticamente conforme os dados são processados.</li>
+          </ul>
+          <h2 id="s4"><span class="num">4</span> Arquitetura e tecnologias</h2>
+          <h3 id="s4-1"><span class="num">4.1</span> Arquitetura</h3>
+          <p>A arquitetura do edUEPB.Metrics segue um fluxo de ETL (<em lang="en">Extract, Transform, Load</em>), responsável por extrair, tratar, organizar e disponibilizar os dados acadêmicos. Cada tecnologia desempenha uma função específica no pipeline, da coleta dos dados à apresentação das informações em dashboards.</p>
+          <ul>
+            <li><strong>Extração:</strong> o UI.Vision automatiza a coleta das informações acadêmicas no SUAP. Os dados extraídos são armazenados na pasta de dados brutos do projeto.</li>
+            <li><strong>Tratamento:</strong> scripts ETL em Python selecionam as informações, aplicam as regras de negócio e organizam e preparam os dados para análise.</li>
+            <li><strong>Armazenamento:</strong> os dados tratados são enviados ao Google Sheets, que funciona como camada de armazenamento e integração das informações.</li>
+            <li><strong>Visualização:</strong> o Looker Studio usa os dados tratados para criar dashboards, gráficos e indicadores.</li>
+          </ul>
+          <p>Dessa forma, o projeto transforma dados acadêmicos brutos em informações estruturadas e visualmente acessíveis, o que facilita o acompanhamento dos indicadores do curso. A Figura 1 apresenta esse fluxo.</p>
+          <figure><a href="docs/figuras/figura-01.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 1 (abre em nova aba)"><img src="docs/figuras/figura-01.webp" alt="Fluxo em quatro etapas: extração de dados do SUAP com UI.Vision, tratamento com Python, armazenamento no Google Sheets e visualização no Looker Studio." width="1024" height="559" loading="lazy"></a><figcaption>Figura 1 – Arquitetura do projeto</figcaption></figure>
+          <h3 id="s4-2"><span class="num">4.2</span> Tecnologias utilizadas</h3>
+          <ul>
+            <li><strong>UI.Vision:</strong> automação de processos e extração das informações acadêmicas.</li>
+            <li><strong>Python:</strong> desenvolvimento dos scripts ETL responsáveis pela extração, transformação, tratamento e organização dos dados.</li>
+            <li><strong>Google Sheets API:</strong> integração e armazenamento dos dados durante o processo.</li>
+            <li><strong>Looker Studio:</strong> criação dos dashboards, gráficos e indicadores a partir dos dados tratados.</li>
+            <li><strong>GitHub:</strong> armazenamento e versionamento dos scripts e arquivos do projeto, incluindo os responsáveis pela automação da extração e pelo tratamento dos dados.</li>
+            <li><strong>Figma:</strong> criação, organização e prototipação das interfaces e dos elementos visuais do sistema.</li>
+          </ul>
+          <h2 id="s5"><span class="num">5</span> Módulos e regras de negócio</h2>
+          <h3 id="s5-1"><span class="num">5.1</span> Extração dos dados</h3>
+          <h4 id="s5-1-1"><span class="num">5.1.1</span> Automatização da coleta dos dados brutos</h4>
+          <p>A extração dos dados brutos é feita por uma automação desenvolvida no UI.Vision. Um robô acessa o site do SUAP, configurado com os filtros necessários para extrair os dados de cada tema abordado no projeto. O processo funciona assim:</p>
+          <ul>
+            <li><strong>Acesso:</strong> o usuário informa os dados de acesso ao sistema na tela apresentada na Figura 2.</li>
+            <li><strong>Extração:</strong> o robô inicia o processo automaticamente, aplica os filtros definidos para cada tema e gera as planilhas com os dados brutos.</li>
+            <li><strong>Armazenamento:</strong> os arquivos são salvos na pasta de dados brutos do projeto e servem de entrada para os scripts em Python, que tratam, organizam e preparam os dados para as etapas seguintes (Seção 5.2).</li>
+          </ul>
+          <figure><a href="docs/figuras/figura-02.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 2 (abre em nova aba)"><img src="docs/figuras/figura-02.webp" alt="Tela inicial do edUEPB.Metrics com os campos Login, Senha e Ano e o botão Executar Automação." width="1272" height="710" loading="lazy"></a><figcaption>Figura 2 – Tela de login</figcaption></figure>
+          <p>Os scripts de automação da extração com o UI.Vision estão armazenados no GitHub: <a href="https://github.com/isabellauepb/eduepb_metrics.git" target="_blank" rel="noopener noreferrer">Repositório GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> (acesso restrito).</p>
+          <h4 id="s5-1-2"><span class="num">5.1.2</span> Regras de negócio das automações</h4>
+          <p>Cada automação usa filtros predefinidos para que os dados coletados correspondam ao contexto analisado. Em todos os casos, após aplicar os filtros e selecionar os campos, a automação captura a planilha com os dados brutos e a encaminha para tratamento e organização, conforme a Seção 5.2.1.</p>
+          <h5 id="s5-1-2-1"><span class="num">5.1.2.1</span> Planilha Ações Afirmativas</h5>
+          <dl class="ficha">
+            <div><dt>Filtros</dt><dd>Curso, Câmpus e Ano Letivo</dd></div>
+            <div><dt>Saída dos dados</dt><dd>Opção Forma de Ingresso, que determina as informações extraídas na planilha</dd></div>
+          </dl>
+          <p><strong>Particularidade dos dados:</strong> as modalidades de ingresso só podem ser diferenciadas a partir de <strong>2022</strong>, ano da migração para o sistema acadêmico atual, o SUAP. O sistema anterior não fazia essa distinção: todos os estudantes eram registrados de forma generalizada, associados à ampla concorrência ou ao SiSU. Por isso, os registros de quem ingressou durante o uso do sistema anterior não permitem identificar em detalhe a modalidade de ingresso.</p>
+          <h5 id="s5-1-2-2"><span class="num">5.1.2.2</span> Planilha Evasão por Ano</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Analisar a evasão dos alunos</dd></div>
+            <div><dt>Filtros</dt><dd>Curso/Câmpus, Situação da Matrícula no Período e Ano Letivo</dd></div>
+            <div><dt>Campos selecionados</dt><dd><code>periodo_atual</code>, <code>periodo_letivo</code>, <code>sexo</code> e <code>ano_letivo</code></dd></div>
+          </dl>
+          <h5 id="s5-1-2-3"><span class="num">5.1.2.3</span> Planilha Ingressantes no Curso por Período</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Contar os alunos ingressantes por período de ingresso e sexo</dd></div>
+          </dl>
+          <h5 id="s5-1-2-4"><span class="num">5.1.2.4</span> Planilha Matrícula por Período</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Analisar as matrículas</dd></div>
+            <div><dt>Filtros</dt><dd>Curso/Câmpus e Ano de Ingresso Inicial</dd></div>
+            <div><dt>Campos selecionados</dt><dd><code>periodo_atual</code>, <code>periodo_letivo</code>, <code>sexo</code> e <code>ano_letivo</code></dd></div>
+          </dl>
+          <h5 id="s5-1-2-5"><span class="num">5.1.2.5</span> Planilha Trancamento do Curso</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Analisar os trancamentos realizados pelos alunos</dd></div>
+            <div><dt>Filtros</dt><dd>Curso/Câmpus e Ano Letivo</dd></div>
+            <div><dt>Campos selecionados</dt><dd><code>periodo_letivo</code> e <code>sexo</code></dd></div>
+          </dl>
+          <h5 id="s5-1-2-6"><span class="num">5.1.2.6</span> Planilha Trancamento de Disciplinas por Período</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Analisar os trancamentos de disciplinas</dd></div>
+            <div><dt>Filtros</dt><dd>Curso/Câmpus, Ano Letivo, Período Letivo e Situação no Diário</dd></div>
+            <div><dt>Campos selecionados</dt><dd><code>periodo_atual</code>, <code>periodo_letivo</code>, <code>sexo</code> e <code>ano_letivo</code></dd></div>
+          </dl>
+          <h5 id="s5-1-2-7"><span class="num">5.1.2.7</span> Planilha Trabalhos por Período</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Analisar os trabalhos realizados no período</dd></div>
+            <div><dt>Filtros</dt><dd>Curso/Câmpus, com o curso ou câmpus desejado</dd></div>
+            <div><dt>Exibição</dt><dd>Opção Mostrar tudo, para que todos os registros disponíveis sejam considerados</dd></div>
+          </dl>
+          <h5 id="s5-1-2-8"><span class="num">5.1.2.8</span> Planilha TCC I por Docente</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Acompanhar a distribuição dos Trabalhos de Conclusão de Curso I por docente</dd></div>
+            <div><dt>Filtros</dt><dd>Código da Disciplina de TCC I e Curso/Câmpus, com o curso ou câmpus desejado</dd></div>
+          </dl>
+          <h5 id="s5-1-2-9"><span class="num">5.1.2.9</span> Planilha TCC II por Docente</h5>
+          <dl class="ficha">
+            <div><dt>Finalidade</dt><dd>Acompanhar a distribuição dos Trabalhos de Conclusão de Curso II por docente</dd></div>
+            <div><dt>Filtros</dt><dd>Código da Disciplina de TCC II e Curso/Câmpus, com o curso ou câmpus desejado</dd></div>
+          </dl>
+          <h3 id="s5-2"><span class="num">5.2</span> Tratamento dos dados</h3>
+          <p>Depois da extração com o UI.Vision, scripts em Python tratam os dados brutos. Nessa etapa, diferentes regras de negócio transformam e organizam esses dados em informações estruturadas, usadas na construção dos gráficos e indicadores do projeto.</p>
+          <p>Os arquivos e scripts responsáveis por esse tratamento também estão no GitHub: <a href="https://github.com/isabellauepb/eduepb_metrics.git" target="_blank" rel="noopener noreferrer">Repositório GitHub<span class="visually-hidden"> (abre em nova aba)</span></a> (acesso restrito). A Figura 3 mostra a estrutura das pastas.</p>
+          <figure><a href="docs/figuras/figura-03.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 3 (abre em nova aba)"><img src="docs/figuras/figura-03.webp" alt="Lista de pastas e arquivos: assets, credenciais, src, uivision, .env.example, .gitignore, README.md, main.py e requirements.txt." width="327" height="364" loading="lazy"></a><figcaption>Figura 3 – Estrutura das pastas do projeto</figcaption></figure>
+          <ul>
+            <li><code>assets</code>: imagens utilizadas no projeto.</li>
+            <li><code>credenciais</code>: arquivos de autenticação e credenciais externas usados na sincronização com o Google Sheets.</li>
+            <li><code>src</code>: códigos que executam o processo de ETL, incluindo a extração, o tratamento, a organização e a preparação dos dados.</li>
+            <li><code>uivision</code>: scripts de automação do UI.Vision, que capturam as planilhas brutas processadas depois pelo pipeline de ETL.</li>
+            <li><code>.env.example</code>: exemplo das variáveis de ambiente necessárias para configurar e executar o projeto.</li>
+            <li><code>.gitignore</code>: lista dos arquivos e pastas que o Git deve ignorar, para evitar o versionamento de informações ou arquivos desnecessários.</li>
+            <li><code>main.py</code>: arquivo principal, que executa o pipeline de ETL.</li>
+            <li><code>requirements.txt</code>: dependências necessárias para executar o projeto.</li>
+          </ul>
+          <h4 id="s5-2-1"><span class="num">5.2.1</span> Planilhas</h4>
+          <p>As fichas a seguir resumem as principais regras de negócio de cada planilha. Em todas elas, o tratamento conta os registros (<code>count</code>) de cada grupo, e o resultado alimenta o gráfico de mesmo nome. O modo de escrita define como os dados são gravados a cada execução:</p>
+          <ul>
+            <li><strong><code>append</code> (acrescentar):</strong> os novos dados são adicionados aos já existentes, que são mantidos. As <strong>chaves únicas</strong> são combinações de colunas que ajudam a evitar registros duplicados.</li>
+            <li><strong><code>replace</code> (substituir):</strong> os dados armazenados são substituídos pelos dados atualizados da planilha, para que o relatório represente as informações mais recentes. Não há chaves únicas (<code>chaves_unicas: None</code>) e, portanto, não há controle de duplicidade por chave.</li>
+          </ul>
+          <h5 id="s5-2-1-1"><span class="num">5.2.1.1</span> Planilha Ações Afirmativas</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_cotista.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os alunos que ingressaram no curso por modalidades relacionadas às ações afirmativas, de acordo com a modalidade de ingresso e a situação no curso</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Forma de Ingresso e Situação no Curso</dd></div>
+            <div><dt>Filtros</dt><dd>Exclui as formas de ingresso que não fazem parte das ações afirmativas, como Ampla Concorrência, Seleção Geral Graduação (SiSU) e Transferência Intercampi, entre outras definidas na regra. As demais são mantidas</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Forma de Ingresso e Situação no Curso</dd></div>
+            <div><dt>Período dos dados</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Forma de Ingresso e Situação no Curso</dd></div>
+          </dl>
+          <h5 id="s5-2-1-2"><span class="num">5.2.1.2</span> Planilha Evasão por Ano</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_evasao.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os alunos que evadiram do curso ao longo dos anos e sua distribuição por sexo</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Curso igual a “EVASÃO”</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+            <div><dt>Período dos dados</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+          </dl>
+          <h5 id="s5-2-1-3"><span class="num">5.2.1.3</span> Planilha Matrícula por Período</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_matriculados.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os alunos matriculados no curso e sua distribuição ao longo dos anos e por sexo</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Período igual a “MATRICULADO”. Antes da comparação, os espaços em branco são removidos e o texto é convertido para maiúsculas, para considerar variações de preenchimento</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+            <div><dt>Período dos dados</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+          </dl>
+          <h5 id="s5-2-1-4"><span class="num">5.2.1.4</span> Planilha Trancamento do Curso</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_trancamento_curso.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os alunos que trancaram o curso voluntariamente, ao longo dos anos e por sexo</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Curso igual a “TRANCADO VOLUNTARIAMENTE”</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+          </dl>
+          <h5 id="s5-2-1-5"><span class="num">5.2.1.5</span> Planilha Trancamento de Disciplinas por Período</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_trancamento_disciplina_por_ano.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os trancamentos voluntários de disciplinas feitos por alunos matriculados no curso, por ano e sexo</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo, Situação no Curso e Situação no Período</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Curso igual a “MATRICULADO” e Situação no Período igual a “TRANCADO VOLUNTARIAMENTE”. Antes da comparação, os espaços em branco são removidos e o texto é convertido para maiúsculas</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Período. A coluna Situação no Curso define quais registros entram na contagem, mas não participa do agrupamento</dd></div>
+            <div><dt>Período dos dados</dt><dd>A partir de 2024. Não há dados anteriores disponíveis para essa análise</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+          </dl>
+          <p><strong>Sobre as planilhas MNC:</strong> as três fichas a seguir aplicam o mesmo tratamento com foco nas alunas do curso, para o projeto Mulheres na Computação (MNC).</p>
+          <h5 id="s5-2-1-6"><span class="num">5.2.1.6</span> Planilha Evasão por Ano – MNC</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_evasao.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar as alunas que evadiram do curso ao longo dos anos</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Curso igual a “EVASÃO” e, em seguida, somente os do sexo feminino</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+            <div><dt>Período dos dados</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Curso</dd></div>
+          </dl>
+          <h5 id="s5-2-1-7"><span class="num">5.2.1.7</span> Planilha Matrícula por Período – MNC</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_matriculados.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar as alunas matriculadas no curso em cada período letivo</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Período igual a “MATRICULADO” e, em seguida, somente os do sexo feminino</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+            <div><dt>Período dos dados</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+          </dl>
+          <h5 id="s5-2-1-8"><span class="num">5.2.1.8</span> Planilha Trancamento de Disciplinas por Período – MNC</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_trancamento_disciplina_por_ano.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os trancamentos voluntários de disciplinas feitos por alunas matriculadas no curso, em cada ano</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano, Sexo, Situação no Curso e Situação no Período</dd></div>
+            <div><dt>Filtros</dt><dd>Somente registros com Situação no Curso igual a “MATRICULADO” e Situação no Período igual a “TRANCADO VOLUNTARIAMENTE” e, em seguida, somente os do sexo feminino</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+            <div><dt>Período dos dados</dt><dd>A partir de 2024, assim como no relatório geral. Não há dados anteriores disponíveis para essa análise</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>append</code></dd></div>
+            <div><dt>Chaves únicas</dt><dd>Ano, Sexo e Situação no Período</dd></div>
+          </dl>
+          <h5 id="s5-2-1-9"><span class="num">5.2.1.9</span> Planilha Defesas por Período</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_tcc_periodo.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os trabalhos de conclusão de curso (TCCs) defendidos, mostrando a evolução do total de defesas ao longo dos períodos</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano e tipo de trabalho</dd></div>
+            <div><dt>Filtros</dt><dd>Nenhum: todos os registros disponíveis na planilha são considerados</dd></div>
+            <div><dt>Agrupamento</dt><dd>Quantidade de TCCs defendidos em cada ano</dd></div>
+            <div><dt>Período dos dados</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>replace</code></dd></div>
+          </dl>
+          <h5 id="s5-2-1-10"><span class="num">5.2.1.10</span> Planilha Trabalhos por Período</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_tcc_periodo.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Identificar e quantificar os trabalhos realizados no curso e sua distribuição por ano e tipo</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Ano e tipo de trabalho</dd></div>
+            <div><dt>Filtros</dt><dd>Nenhum: todos os registros disponíveis na planilha são considerados</dd></div>
+            <div><dt>Agrupamento</dt><dd>Ano e tipo de trabalho</dd></div>
+            <div><dt>Período dos dados</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>replace</code></dd></div>
+          </dl>
+          <h5 id="s5-2-1-11"><span class="num">5.2.1.11</span> Planilha TCC I por Docente</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_tcc1_docente.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Quantificar as orientações de TCC I realizadas por cada docente e sua distribuição ao longo dos anos</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Professor e Ano</dd></div>
+            <div><dt>Filtros</dt><dd>Nenhum: todos os registros disponíveis na planilha são considerados</dd></div>
+            <div><dt>Agrupamento</dt><dd>Professor e Ano</dd></div>
+            <div><dt>Período dos dados</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>replace</code></dd></div>
+          </dl>
+          <h5 id="s5-2-1-12"><span class="num">5.2.1.12</span> Planilha TCC II por Docente</h5>
+          <dl class="ficha">
+            <div><dt>Arquivo de origem</dt><dd><code>relatorio_tcc2_docente.xls</code></dd></div>
+            <div><dt>Objetivo</dt><dd>Quantificar as orientações de TCC II realizadas por cada docente e sua distribuição ao longo dos anos</dd></div>
+            <div><dt>Colunas utilizadas</dt><dd>Professor e Ano</dd></div>
+            <div><dt>Filtros</dt><dd>Nenhum: todos os registros disponíveis na planilha são considerados</dd></div>
+            <div><dt>Agrupamento</dt><dd>Professor e Ano</dd></div>
+            <div><dt>Período dos dados</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Modo de escrita</dt><dd><code>replace</code></dd></div>
+          </dl>
+          <h3 id="s5-3"><span class="num">5.3</span> Visualização dos gráficos</h3>
+          <p>Os dados são apresentados no Looker Studio por meio de diferentes visualizações. A alimentação é automática: cada gráfico usa como fonte as tabelas estruturadas e armazenadas no Google Sheets, como mostra a Figura 4.</p>
+          <p><strong>Painel completo:</strong> <a href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer">edUEPB.Metrics no Looker Studio<span class="visually-hidden"> (abre em nova aba)</span></a>.</p>
+          <figure><a href="docs/figuras/figura-04.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 4 (abre em nova aba)"><img src="docs/figuras/figura-04.webp" alt="Fluxo automático de dados entre a planilha do Google Sheets e os relatórios do Looker Studio." width="1024" height="559" loading="lazy"></a><figcaption>Figura 4 – Estrutura da automatização</figcaption></figure>
+          <p>As telas e os modelos visuais dos gráficos foram desenvolvidos no Figma, com base na identidade visual do curso de Ciência da Computação e do projeto Mulheres na Computação (MNC). As respectivas logomarcas e elementos visuais foram usados para manter a padronização e a identidade do projeto: <a href="https://www.figma.com/design/8Jkko50Xi3PdDl0cCfePrE/edUEPB.Metrics----Template?m=auto&amp;t=lQLddOz2lG3ciiH3-6" target="_blank" rel="noopener noreferrer">edUEPB.Metrics no Figma<span class="visually-hidden"> (abre em nova aba)</span></a>.</p>
+          <p>Nos gráficos com filtro, os dados exibidos são atualizados conforme a opção selecionada.</p>
+          <h4 id="s5-3-1"><span class="num">5.3.1</span> Gráfico de Ações Afirmativas</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Cotista</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de alunos que ingressaram por ações afirmativas, por modalidade de ingresso, ano e situação no curso (Cancelado, Cancelamento Compulsório, Evasão, Formado, Matriculado e Trancado Voluntariamente). O valor vem da contagem (<code>count</code>) dos registros agrupados por Forma de Ingresso e Situação no Curso</dd></div>
+            <div><dt>Período</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Visualização</dt><dd>Apresenta também o total de alunos correspondente ao período e à situação filtrados</dd></div>
+            <div><dt>Filtros</dt><dd>Ano e Situação no Curso</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-05.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 5 (abre em nova aba)"><img src="docs/figuras/figura-05.webp" alt="Barras empilhadas com o número de alunos por modalidade de cota, de 2022 a 2026. Total de 529 alunos." width="761" height="389" loading="lazy"></a><figcaption>Figura 5 – Gráfico de Ações Afirmativas</figcaption></figure>
+          <h4 id="s5-3-2"><span class="num">5.3.2</span> Gráfico de Evasão por Ano</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Evasão</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de alunos que evadiram do curso em cada ano</dd></div>
+            <div><dt>Período</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-06.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 6 (abre em nova aba)"><img src="docs/figuras/figura-06.webp" alt="Barras com o número de alunos evadidos por ano, de 2022 a 2026. Total de 223 alunos." width="1203" height="636" loading="lazy"></a><figcaption>Figura 6 – Gráfico de Evasão por Ano</figcaption></figure>
+          <h4 id="s5-3-3"><span class="num">5.3.3</span> Gráfico de Matriculados por Período</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Matriculados</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de alunos matriculados no curso e distribuição das matrículas ao longo dos anos</dd></div>
+            <div><dt>Período</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-07.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 7 (abre em nova aba)"><img src="docs/figuras/figura-07.webp" alt="Barras com o número de matrículas por período letivo. Total de 305 matrículas." width="1193" height="635" loading="lazy"></a><figcaption>Figura 7 – Gráfico de Matriculados por Período</figcaption></figure>
+          <h4 id="s5-3-4"><span class="num">5.3.4</span> Gráfico de Trancamento do Curso</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Trancamento do Curso</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de alunos que trancaram o curso voluntariamente em cada ano</dd></div>
+            <div><dt>Período</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-08.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 8 (abre em nova aba)"><img src="docs/figuras/figura-08.webp" alt="Barras com o número de trancamentos voluntários do curso por ano, de 2022 a 2026. Total de 18." width="1193" height="642" loading="lazy"></a><figcaption>Figura 8 – Gráfico de Trancamento do Curso por Ano</figcaption></figure>
+          <h4 id="s5-3-5"><span class="num">5.3.5</span> Gráfico de Trancamento por Disciplina</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Trancamento de Disciplinas por Ano</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de trancamentos voluntários de disciplinas em cada ano</dd></div>
+            <div><dt>Período</dt><dd>2024 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-09.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 9 (abre em nova aba)"><img src="docs/figuras/figura-09.webp" alt="Barras com o número de trancamentos de disciplinas por ano, de 2024 a 2026. Total de 15." width="1200" height="634" loading="lazy"></a><figcaption>Figura 9 – Gráfico de Trancamento de Disciplinas por Ano</figcaption></figure>
+          <h4 id="s5-3-6"><span class="num">5.3.6</span> Gráfico de Evasão por Ano – MNC</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Evasão</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de mulheres que evadiram do curso, a evolução da evasão feminina ao longo dos anos e a comparação entre os sexos</dd></div>
+            <div><dt>Período</dt><dd>2022 a 2026</dd></div>
+            <div><dt>Visualização</dt><dd>Linha do tempo com os alunos evadidos por ano, separados em masculino e feminino</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-10.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 10 (abre em nova aba)"><img src="docs/figuras/figura-10.webp" alt="Linhas comparando a evasão de homens e mulheres por ano, de 2022 a 2026." width="1224" height="630" loading="lazy"></a><figcaption>Figura 10 – Gráfico de Evasão de Mulheres x Homens</figcaption></figure>
+          <h4 id="s5-3-7"><span class="num">5.3.7</span> Gráfico de Matriculados por Período – MNC</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Matriculados</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de alunos matriculados em cada ano, com destaque para as mulheres e comparação entre os sexos</dd></div>
+            <div><dt>Período</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Visualização</dt><dd>Barras, para facilitar a comparação entre homens e mulheres e a evolução das matrículas</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-11.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 11 (abre em nova aba)"><img src="docs/figuras/figura-11.webp" alt="Barras empilhadas com homens e mulheres matriculados por período letivo, de 2022.1 a 2026.2." width="1222" height="624" loading="lazy"></a><figcaption>Figura 11 – Gráfico de Comparação entre Homens e Mulheres Matriculados por Período</figcaption></figure>
+          <h4 id="s5-3-8"><span class="num">5.3.8</span> Gráfico de Trancamento por Disciplina por Ano – MNC</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de Trancamento de Disciplinas por Ano</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de trancamentos voluntários de disciplinas feitos por homens e mulheres em cada ano, com foco nas mulheres</dd></div>
+            <div><dt>Período</dt><dd>2024 a 2026</dd></div>
+            <div><dt>Visualização</dt><dd>Gráfico de blocos, com destaque para os valores das mulheres e a diferença entre os dois grupos</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-12.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 12 (abre em nova aba)"><img src="docs/figuras/figura-12.webp" alt="Barras empilhadas com os trancamentos de disciplinas de homens e mulheres por ano, de 2024 a 2026." width="1219" height="636" loading="lazy"></a><figcaption>Figura 12 – Gráfico de Comparação entre Homens e Mulheres em Relação ao Trancamento de Disciplinas</figcaption></figure>
+          <h4 id="s5-3-9"><span class="num">5.3.9</span> Gráfico de Defesas por Período</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de TCC por Período</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de defesas realizadas em cada período e sua evolução ao longo dos anos</dd></div>
+            <div><dt>Período</dt><dd>2023 a 2026</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-13.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 13 (abre em nova aba)"><img src="docs/figuras/figura-13.webp" alt="Barras com o total de TCCs defendidos por período, de 2023.2 a 2026.1." width="1211" height="644" loading="lazy"></a><figcaption>Figura 13 – Gráfico do Total de TCCs Defendidos por Período</figcaption></figure>
+          <h4 id="s5-3-10"><span class="num">5.3.10</span> Gráfico de Trabalhos por Período</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de TCC por Período</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade e tipos de trabalhos realizados no curso em cada ano, permitindo comparar os tipos ao longo dos períodos</dd></div>
+            <div><dt>Período</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-14.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 14 (abre em nova aba)"><img src="docs/figuras/figura-14.webp" alt="Barras horizontais com a quantidade de cada tipo: trabalho de conclusão de curso, artigo e relatório de estágio. Total de 77 trabalhos." width="1214" height="650" loading="lazy"></a><figcaption>Figura 14 – Gráfico dos Tipos de Trabalhos Apresentados por Período</figcaption></figure>
+          <h4 id="s5-3-11"><span class="num">5.3.11</span> Gráfico de TCC I por Docente</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de TCC I por Docente</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de orientações de TCC I realizadas por cada docente, permitindo comparar a distribuição entre os docentes e ao longo dos anos</dd></div>
+            <div><dt>Período</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-15.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 15 (abre em nova aba)"><img src="docs/figuras/figura-15.webp" alt="Barras horizontais com o número de orientações de TCC I por docente. Total de 47 alunos em 2026.1." width="1115" height="580" loading="lazy"></a><figcaption>Figura 15 – Gráfico dos TCCs I Orientados por Docente</figcaption></figure>
+          <h4 id="s5-3-12"><span class="num">5.3.12</span> Gráfico de TCC II por Docente</h4>
+          <dl class="ficha">
+            <div><dt>Fonte</dt><dd>Planilha tratada, aba Relatório de TCC II por Docente</dd></div>
+            <div><dt>O que mostra</dt><dd>Quantidade de orientações de TCC II realizadas por cada docente, permitindo comparar a distribuição entre os docentes e ao longo dos anos</dd></div>
+            <div><dt>Período</dt><dd>2023 a 2026</dd></div>
+            <div><dt>Filtros</dt><dd>Ano</dd></div>
+          </dl>
+          <figure><a href="docs/figuras/figura-16.webp" target="_blank" rel="noopener" aria-label="Ampliar figura 16 (abre em nova aba)"><img src="docs/figuras/figura-16.webp" alt="Barras horizontais com o número de orientações de TCC II por docente. Total de 30 alunos em 2025.2." width="1102" height="584" loading="lazy"></a><figcaption>Figura 16 – Gráfico dos TCCs II Orientados por Docente</figcaption></figure>
+          <p class="mt-5"><a href="#topo">Voltar ao topo</a></p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-md-row align-items-md-center gap-4">
+      <img src="assets/logo.png" alt="Logo do edUEPB.Metrics" width="72" height="72">
+      <div>
+        <p class="mb-1">Curso de Ciência da Computação<br>Universidade Estadual da Paraíba, Campus I</p>
+        <p class="mb-0"><a href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer">Relatórios<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="documentacao.html">Documentação</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

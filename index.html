@@ -2,10 +2,227 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>EdUEPB.METRICS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>edUEPB.Metrics | Indicadores de Ciência da Computação da UEPB</title>
+  <meta name="description" content="Painéis e documentação dos indicadores acadêmicos do curso de Ciência da Computação da UEPB.">
+  <meta name="theme-color" content="#0077c2">
+  <meta property="og:title" content="edUEPB.Metrics">
+  <meta property="og:description" content="Indicadores acadêmicos do curso de Ciência da Computação da UEPB.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://eduepbmetrics.github.io/">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <h1>EdUEPB.METRICS</h1>
-  <p>Página em construção.</p>
+  <a class="visually-hidden-focusable" href="#conteudo">Ir para o conteúdo</a>
+
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand marca d-flex align-items-center gap-2" href="#"><img src="assets/logo.png" alt="" width="40" height="40"><span>edUEPB<strong>.Metrics</strong></span></a>
+      <a class="botao cheio menor order-lg-3 ms-auto ms-lg-3 me-2 me-lg-0" href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer"><span><span class="d-none d-sm-inline">Acessar </span>Relatórios</span> <i class="bi bi-box-arrow-up-right d-none d-sm-inline" aria-hidden="true"></i><span class="visually-hidden"> (abre em nova aba)</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#indicadores">Indicadores</a></li>
+          <li class="nav-item"><a class="nav-link" href="#como-funciona">Como funciona</a></li>
+          <li class="nav-item"><a class="nav-link" href="#documentacao">Documentação</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="conteudo">
+    <header class="topo">
+      <div class="container">
+        <h1>edUEPB<strong>.Metrics</strong></h1>
+        <hr>
+        <p>Os números do curso de Ciência da Computação da UEPB, do ingresso à conclusão, reunidos em um só lugar.</p>
+        <div class="acesso">
+          <div class="d-flex flex-wrap gap-3">
+            <a class="botao cheio grande" href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer"><i class="bi bi-bar-chart-line" aria-hidden="true"></i> Acessar Relatórios <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> (abre em nova aba)</span></a>
+            <a class="botao grande" href="#documentacao"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Ver documentação</a>
+          </div>
+          <p class="acesso-nota">Gráficos interativos no Looker Studio com matrículas, evasão, trancamentos, ações afirmativas, TCCs e o recorte Mulheres na Computação. Abre em uma nova aba.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="secao creme" id="indicadores">
+      <div class="container">
+        <div class="intro mb-5">
+          <h2>Indicadores</h2>
+          <p>O que é acompanhado em cada etapa do percurso do aluno no curso. Os gráficos ficam no painel do Looker Studio.</p>
+          <a class="botao azul" href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer">Acessar Relatórios <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> (abre em nova aba)</span></a>
+        </div>
+        <div class="etapa">
+          <div class="row g-4">
+            <div class="col-lg-4"><h3>Entrada</h3><p class="mb-0">Quem chega ao curso e por qual forma de ingresso.</p></div>
+            <div class="col-lg-8"><div class="row g-3">
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-person-plus" aria-hidden="true"></i>
+                  <h4>Ingressantes</h4>
+                  <p>Novos alunos por período de ingresso e sexo.</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-people" aria-hidden="true"></i>
+                  <h4>Ações afirmativas</h4>
+                  <p>Alunos cotistas por ano, tipo de cota e situação no curso.</p>
+                </article>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="etapa">
+          <div class="row g-4">
+            <div class="col-lg-4"><h3>Permanência</h3><p class="mb-0">Quem segue matriculado, quem faz uma pausa e quem sai.</p></div>
+            <div class="col-lg-8"><div class="row g-3">
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-journal-check" aria-hidden="true"></i>
+                  <h4>Matrículas</h4>
+                  <p>Alunos matriculados em cada período, por sexo.</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-journal-minus" aria-hidden="true"></i>
+                  <h4>Trancamento de disciplinas</h4>
+                  <p>Alunos com disciplinas trancadas, por período e sexo.</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-pause-circle" aria-hidden="true"></i>
+                  <h4>Trancamento de curso</h4>
+                  <p>Trancamentos voluntários do curso, por período e sexo.</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                  <h4>Evasão</h4>
+                  <p>Alunos que deixaram o curso, por ano e sexo.</p>
+                </article>
+              </div>
+            </div></div>
+          </div>
+        </div>
+        <div class="etapa">
+          <div class="row g-4">
+            <div class="col-lg-4"><h3>Conclusão</h3><p class="mb-0">A reta final: orientação e entrega dos trabalhos.</p></div>
+            <div class="col-lg-8"><div class="row g-3">
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-person-workspace" aria-hidden="true"></i>
+                  <h4>Orientações de TCC</h4>
+                  <p>Orientações de TCC 1 e TCC 2 por docente.</p>
+                </article>
+              </div>
+              <div class="col-sm-6">
+                <article class="indicador">
+                  <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                  <h4>Trabalhos de conclusão</h4>
+                  <p>Trabalhos por período e tipo: TCC, artigo ou relatório de estágio.</p>
+                </article>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao" id="como-funciona">
+      <div class="container">
+        <div class="intro mb-5">
+          <h2>Como funciona</h2>
+          <p class="mb-0">O caminho dos dados, do sistema acadêmico até os gráficos.</p>
+        </div>
+        <ol class="passos">
+          <li><h3>Coleta</h3><p class="mb-0">Ao fim do semestre, os relatórios do curso são baixados do SUAP, o sistema acadêmico da UEPB.</p></li>
+          <li><h3>Tratamento</h3><p class="mb-0">Os registros são filtrados e contados por período, sexo, forma de ingresso e outros critérios.</p></li>
+          <li><h3>Atualização</h3><p class="mb-0">Os totais vão para uma planilha que guarda o histórico do curso.</p></li>
+          <li><h3>Visualização</h3><p class="mb-0">Os painéis do Looker Studio leem essa planilha e mostram os gráficos.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="secao creme" id="documentacao">
+      <div class="container">
+        <div class="intro mb-4">
+          <h2>Documentação</h2>
+          <p class="mb-0">Como o sistema funciona, as tecnologias usadas, as regras de cada indicador e a descrição dos gráficos.</p>
+        </div>
+        <div class="row g-3 mb-5">
+          <div class="col-md-6">
+            <article class="indicador opcao">
+              <i class="bi bi-book" aria-hidden="true"></i>
+              <h3>Ler online</h3>
+              <p>Abra a documentação completa aqui no site, com índice para ir direto ao assunto.</p>
+              <a class="botao azul" href="documentacao.html">Ler documentação <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="indicador opcao">
+              <i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i>
+              <h3>Baixar arquivo</h3>
+              <p>Salve uma cópia em PDF (1,6&nbsp;MB) para ler sem internet ou imprimir. Também há uma <a href="docs/documentacao-eduepb-metrics.docx" download>versão em Word (1,7&nbsp;MB)</a>.</p>
+              <a class="botao azul contorno" href="docs/documentacao-eduepb-metrics.pdf" download>Baixar documentação (PDF) <i class="bi bi-download" aria-hidden="true"></i></a>
+            </article>
+          </div>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <h3 class="h4">Perguntas frequentes</h3>
+            <p>O que saber antes de interpretar os números.</p>
+          </div>
+          <div class="col-lg-8">
+            <div class="accordion" id="faq">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">De onde vêm os dados?</button></h3>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Dos relatórios do curso de Ciência da Computação no SUAP, o sistema acadêmico da UEPB.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Com que frequência são atualizados?</button></h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">A atualização é feita ao fim de cada semestre letivo. Entre uma atualização e outra, os painéis mostram os dados da última coleta.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">O que significa “2026.1”?</button></h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">É o ano seguido do período letivo: 2026.1 é o primeiro semestre de 2026, e 2026.2, o segundo.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Qual a diferença entre evasão e trancamento?</button></h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">A evasão conta os alunos com situação “Evasão” no SUAP. O trancamento de curso conta os que estão com o curso trancado voluntariamente. Já o trancamento de disciplinas conta alunos com disciplinas trancadas.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Os painéis mostram dados pessoais de alunos?</button></h3>
+                <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">Os indicadores de alunos são contagens por grupo, sem nome nem matrícula. O indicador de orientações de TCC é organizado por docente.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-md-row align-items-md-center gap-4">
+      <img src="assets/logo.png" alt="Logo do edUEPB.Metrics" width="72" height="72">
+      <div>
+        <p class="mb-1">Curso de Ciência da Computação<br>Universidade Estadual da Paraíba, Campus I</p>
+        <p class="mb-0"><a href="https://datastudio.google.com/reporting/dd54e879-3dc9-4741-9274-2eb4fb9ff577" target="_blank" rel="noopener noreferrer">Relatórios<span class="visually-hidden"> (abre em nova aba)</span></a> · <a href="documentacao.html">Documentação</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/site.js"></script>
 </body>
 </html>
